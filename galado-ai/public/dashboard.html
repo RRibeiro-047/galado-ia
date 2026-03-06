@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galado Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-50">
+  <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-xl font-bold mb-4">Admin Dashboard</h1>
+    <div id="stats" class="space-y-2"></div>
+  </div>
+  <script>
+    async function load(){
+      const token = localStorage.getItem('galado_token') || '';
+      const res = await fetch('/galado-ai/api/admin/stats.php',{headers:{'Authorization':'Bearer '+token}});
+      const j = await res.json();
+      document.getElementById('stats').innerHTML = `<pre>${JSON.stringify(j,null,2)}</pre>`;
+    }
+    load();
+  </script>
+</body>
+</html>
